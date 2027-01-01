@@ -2,14 +2,17 @@
 
 Five chess engines that try to play like **Tal, Nezhmetdinov, Fischer, Kasparov and Carlsen**, with a board in your browser.
 Playing like the real person comes before playing strongly.
+This is an unofficial fan project, not connected to or approved by any of the players.
 
 ## Play
 
-Double-click `Play the Champions.bat` and choose an opponent, or try **Guess the Player**. Keep the black window open while you play.
+- **In your browser:** [4zr19.github.io/play-the-champions](https://4zr19.github.io/play-the-champions/). Needs a recent Chrome or Edge on a computer.
+- **Faster, as a Windows app:** [download the zip](https://github.com/4zr19/play-the-champions/releases/latest) (1.2 GB), unpack it into a folder with a short path, such as `C:\Games`, and double-click `Play the Champions.bat`. The first start sets everything up and downloads another 0.2 GB, or 2.2 GB with an NVIDIA card.
+
+In the app, choose an opponent, or try **Guess the Player**. Keep the black window open while you play.
 Everything runs on your own computer.
 
-- **On another Windows computer:** unpack `Play the Champions.zip` into a folder with a short path, such as `C:\Games`, and double-click the same file. The first start sets everything up.
-- **In a chess program** such as Cute Chess: see [docs/CHESS_PROGRAMS.md](docs/CHESS_PROGRAMS.md).
+To use them in a chess program such as Cute Chess: see [docs/CHESS_PROGRAMS.md](docs/CHESS_PROGRAMS.md).
 
 ## Sample games
 
@@ -46,6 +49,6 @@ Details are in `reports/`: [Tal](reports/phase3.md), [Fischer, Kasparov, Carlsen
 
 ## Good to know
 
-- **The GitHub copy cannot play by itself.** The trained players, Stockfish and the game collection are not in it.
-- **Licence:** the code is under AGPL-3.0. The real games in the quiz are from Lumbra's Gigabase by Michael Jansen (CC BY-NC 4.0, not for commercial use) and PGN Mentor. Whether the trained players may be passed on to others is not settled. See [docs/SOURCES.md](docs/SOURCES.md).
+- **The source code alone cannot play.** The trained players and Stockfish are in the app download, not in the code. The game collection is in neither.
+- **Licence:** the code is under AGPL-3.0. The 119 real games in the quiz are separate: they are from [Lumbra's Gigabase](https://lumbrasgigabase.com) by Michael Jansen (CC BY-NC 4.0, not for commercial use) and PGN Mentor, see [their licence note](src/styleengine/quiz_games.LICENSE.txt). The trained players may be shared under AGPL-3.0, with Michael Jansen's permission for this free project. See [docs/SOURCES.md](docs/SOURCES.md).
 - **Building it all again:** [docs/REBUILD.md](docs/REBUILD.md).

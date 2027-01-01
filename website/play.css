@@ -9,7 +9,7 @@
 .credits h2 { margin: 0 0 .5rem; color: var(--ink); font-size: 1rem; }
 .credits p { margin: 0 0 .75rem; }
 .credits ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; }
-.credits a { color: var(--ink); }
+.credits a, .notes a { color: var(--ink); }
 #play select { background: var(--page); width: 100%; }
 #play option { background: var(--page); color: var(--ink); }
 @media (max-width: 820px) {

@@ -1,8 +1,8 @@
-# The five players in the browser (trial, 1 January 2027)
+# The five players in the browser
 
-All five play inside the page, without a server. It only runs on this computer. Nothing is published.
+All five play inside the page, without a server of their own. They are online at https://4zr19.github.io/play-the-champions/
 
-To start it, run this in the project folder and open http://127.0.0.1:8770
+To run it on your own computer, run this in the project folder and open http://127.0.0.1:8770
 
     .venv\Scripts\python -m http.server 8770 --bind 127.0.0.1 --directory website
 
@@ -51,11 +51,17 @@ The chess rules agreed with python-chess in all 14,330 positions compared.
 - Instinct only is clearly worse at both: -6.4 [-9.8, -3.2] and +5.0 [+3.0, +7.0].
 - This tested first choices in single positions. Whole games at the quicker look were not tested for style, such as sacrifices or draws.
 
+## Going online
+
+`python packaging/build_site.py` puts exactly what a visitor needs in `release/site` (34 files, 65 MB). It works under any address, tested on this computer under `/play-the-champions/`, the one GitHub Pages would use.
+
+- GitHub Pages allows 1 GB per site, 100 MB per file, and about 100 GB of traffic a month, which is about 1,600 first visits.
+- The page links to the source code and to the app. The online copy is the branch `gh-pages`, which holds the contents of `release/site` and nothing else.
+
 ## What is missing or untested
 
 - The Stockfish blunder guard, resigning and draw offers, clocks, and the other settings of the app.
 - Phones, Macs, Firefox, Safari, AMD cards, and computers without WebGPU, where it does not run at all.
-- The page speaks of a downloadable app, but has no link: the app has not been published.
-- The licence question in `docs/SOURCES.md` must be settled before this goes online, because every visitor would download the player files.
+- What must be done before this goes online is listed in `docs/SOURCES.md`.
 
 `check.html`, `check_play.html`, `check_game.html` and `profile.html` are the test pages. The first two need reference files made from the originals.

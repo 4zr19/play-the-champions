@@ -3,7 +3,7 @@
   python scripts/web_export.py [tal fischer ...]          all five if none is named
 
 The player files are only read. A player's network is the shared base plus small low-rank changes, so only those changes are stored for him.
-The base is stored in half precision. Nothing in website/data belongs on the internet before the licence question in docs/SOURCES.md is settled.
+The base is stored in half precision. docs/SOURCES.md lists what must go with the files when they are published.
 """
 import json
 import shutil

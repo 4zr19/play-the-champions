@@ -1,0 +1,10 @@
+The games in quiz_games.json are not part of the program and are not under AGPL-3.0.
+
+They are 119 real games for Guess the Player, selected and converted from:
+
+- Lumbra's Gigabase, (c) 2024-2026 Michael Jansen, https://lumbrasgigabase.com
+  Used with permission, under CC BY-NC 4.0: https://creativecommons.org/licenses/by-nc/4.0/
+  Keep this credit and link. Not for commercial use.
+- PGN Mentor, https://www.pgnmentor.com/files.html
+
+Everything else in this project is under AGPL-3.0 unless docs/SOURCES.md says otherwise.

@@ -195,7 +195,7 @@ export function personal(base, own) {
 
 export async function open({ half: may16 = true } = {}) {
   const gpu = navigator.gpu && await navigator.gpu.requestAdapter({ powerPreference: "high-performance" });
-  if (!gpu) throw new Error("This browser cannot use the graphics card (WebGPU).");
+  if (!gpu) throw new Error("This browser cannot use the graphics card, which the players need. Try the newest Chrome or Edge on a computer.");
   const want = ["shader-f16", "timestamp-query"].filter((f) => gpu.features.has(f) && (f !== "shader-f16" || may16)), half = want.includes("shader-f16");
   const device = await gpu.requestDevice({ requiredFeatures: want });
   device.addEventListener("uncapturederror", (e) => { console.error(e.error.message); device.broken = e.error.message; });
