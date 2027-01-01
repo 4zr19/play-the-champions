@@ -10,3 +10,4 @@ release/
 games/
 reports/*.log
 reports/*.csv
+website/data/

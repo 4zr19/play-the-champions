@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play the Champions</title>
+<link rel="icon" href="data/pieces/wN.svg">
+<link rel="stylesheet" href="data/board.css">
+<link rel="stylesheet" href="play.css">
+</head>
+<body data-theme="neutral">
+<form id="start">
+  <header><h1>Choose your opponent</h1></header>
+  <fieldset class="cards" aria-label="Opponent"></fieldset>
+  <div class="options">
+    <fieldset><legend>You play</legend><div class="pick">
+      <label><input type="radio" name="color" value="white" checked>White</label>
+      <label><input type="radio" name="color" value="black">Black</label>
+      <label><input type="radio" name="color" value="random">Random</label>
+    </div></fieldset>
+    <div class="go"><button type="button" id="return" hidden>Back to the game</button><button class="main" id="begin">Start game</button></div>
+  </div>
+  <div class="notes">
+    <p><b>He thinks in your browser.</b> Your first game downloads about 60 MB. After that, his speed depends on your computer's graphics chip.</p>
+    <p><b>The downloadable app runs faster.</b> How much faster depends on your computer. On our test laptop, a move at his tested setting takes 4 to 7 seconds in the app with its NVIDIA card, about 25 seconds in the app without it, and about a minute in the browser.</p>
+  </div>
+  <section class="credits" aria-labelledby="credits">
+    <h2 id="credits">Credits</h2>
+    <p>This is an unofficial fan project. It is not connected to or approved by any of the players, or by the people credited here.</p>
+    <ul>
+      <li>All five players are built on <a href="https://huggingface.co/UofTCSSLab/Maia3-23M" target="_blank" rel="noopener">Maia-3</a> by CSSLab, University of Toronto, with further training on real games. Its <a href="https://github.com/CSSLab/maia3" target="_blank" rel="noopener">code</a> is under <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0</a>.</li>
+      <li>Training games and opening moves come from <a href="https://lumbrasgigabase.com/en/" target="_blank" rel="noopener">Lumbra's Gigabase</a>, © 2024–2026 Michael Jansen, under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a> (not for commercial use). They were selected and converted for training.</li>
+      <li>More games come from <a href="https://www.pgnmentor.com/files.html" target="_blank" rel="noopener">PGN Mentor</a>.</li>
+      <li>Four players judge positions with a network taught by <a href="https://stockfishchess.org/" target="_blank" rel="noopener">Stockfish</a>.</li>
+      <li>The chess pieces were drawn by <a href="https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces" target="_blank" rel="noopener">Colin M. L. Burnett</a> (GFDL, BSD or GPL).</li>
+    </ul>
+  </section>
+</form>
+<main id="play" hidden>
+  <section class="table" aria-label="Chess board">
+    <div id="board"><div id="squares"></div><div id="pieces"></div><div id="promote" hidden></div></div>
+  </section>
+  <aside>
+    <header class="side"><div><h1 id="name"></h1><p id="years"></p></div></header>
+    <div><p id="status" role="status"></p><progress id="bar" max="1" value="0" aria-label="Progress"></progress></div>
+    <label class="field">How deeply he calculates <select id="depth" disabled></select></label>
+    <ol id="moves" aria-label="Moves"></ol>
+    <p id="card"></p>
+    <div class="actions"><button id="again">New game</button><button id="undo" disabled>Take back</button><button id="flip">Turn board</button></div>
+  </aside>
+</main>
+<script type="module" src="play.js"></script>
+</body>
+</html>
