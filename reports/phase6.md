@@ -141,3 +141,16 @@ Better for Carlsen only; the other three did not improve. Real score sheets some
 - Time per move with enough time on the clock: 3 to 5 seconds on the graphics card (Tal was at 0.5, Kasparov at 1), 14 to 25 on the processor alone. On short clocks they calculate less.
 - The former versions are in `models/before_phase6/`.
 - No human rating is claimed.
+
+## Added later: a counting gap in the sacrifices
+
+Found on 1 January 2027 while choosing sample games. Some exchanges were counted as sacrifices: when the count began in the middle of an exchange, or when the game ended before his last recapture was counted.
+It touched the real games and the engines' alike. All games were counted again; the figures above are left as they were reported.
+
+| Good sacrifices per 1000 moves, real / engine | Tal | Nezhmetdinov | Fischer | Kasparov | Carlsen |
+|---|---|---|---|---|---|
+| As reported | 15.7 / 13.3 | 16.4 / 13.9 | 18.1 / 16.7 | 17.6 / 15.8 | 19.6 / 14.1 |
+| Counted again | 15.0 / 12.2 | 15.5 / 13.0 | 17.3 / 15.6 | 16.9 / 14.8 | 18.9 / 12.5 |
+| Of these, an exchange or a piece | 3.3 / 1.6 | 2.6 / 2.0 | 3.4 / 2.9 | 2.7 / 2.9 | 2.1 / 1.2 |
+
+No conclusion changes: clearly too few for Carlsen in all, and for Tal in exchanges and pieces. The engines fall a little further behind than reported.

@@ -49,7 +49,7 @@ def files() -> list[str]:
     for p in yaml.safe_load((ROOT / "configs/engine.yaml").read_text("utf-8"))["personalities"].values():
         f = p.get("file") or p["weights"]
         out += [f] + ([f"{f.rsplit('/', 1)[0]}/book_train.json"] if "file" in p else [])
-    for pattern in ("src/styleengine/*.py", "src/styleengine/quiz_games.json", "src/styleengine/web_files/*", "configs/*.yaml", "docs/*.md", "README.md",
+    for pattern in ("src/styleengine/*.py", "src/styleengine/quiz_games.json", "src/styleengine/web_files/*", "configs/*.yaml", "docs/*.md", "README.md", "samples/*.pgn", "reports/phase[3-6].md",
                     "packaging/*", "tools/stockfish-19/stockfish/**/*"):
         out += sorted(f.relative_to(ROOT).as_posix() for f in ROOT.glob(pattern) if f.is_file())
     return out

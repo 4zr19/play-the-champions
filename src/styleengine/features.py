@@ -43,16 +43,24 @@ def pawn_structure(b: chess.Board, me: bool) -> tuple[int, int, bool]:
     return sum(n for n, x in zip(files, iso) if x), sum(max(n - 1, 0) for n in files), iso[3]
 
 
-def sacrifices(diff: list[int], captured: list[int], me: bool, plies: int, won: bool = False) -> list[dict]:
+def sacrifices(diff: list[int], captured: list[int], me: bool, plies: int, won: bool = False, strict: bool = False) -> list[dict]:
     """Material given up and not regained for at least four own moves.
 
     diff[t] is own minus opponent material after t plies; captured[t] is the
     piece type taken by ply t (0 if none). The offer is the player's ply t.
+
+    strict closes two gaps found in Phase 8: an offer in the middle of an exchange is compared with the balance before
+    that exchange, and a recapture on the last move of the game counts. The reports up to Phase 7 were made without it.
     """
     out, last = [], -99
     start = 0 if me == chess.WHITE else 1
     for t in range(start, plies - 1, 2):
         before = diff[t]
+        if strict:
+            s = t
+            while s and captured[s - 1]:
+                s -= 1
+            before = min(before, diff[s])
         if not captured[t + 1]:
             continue
         # Balance after each opponent reply, so a half-finished exchange is not
@@ -60,6 +68,8 @@ def sacrifices(diff: list[int], captured: list[int], me: bool, plies: int, won: 
         window = diff[t + 2:t + 11:2]
         if len(window) < (2 if won else 5):     # ended too soon to know, unless it won
             continue
+        if strict and t + 10 >= plies:
+            window = window + [diff[-1]]
         given = before - max(window)
         if given >= 1 and t - last > 6:
             back = next((k for k in range(t + 12, min(plies, t + 41), 2) if diff[k] >= before), None)

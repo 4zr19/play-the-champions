@@ -4,7 +4,7 @@ import chess
 import chess.pgn
 import pytest
 
-from styleengine.features import game_features, losses
+from styleengine.features import game_features, losses, material, sacrifices
 
 
 def uci(pgn):
@@ -38,3 +38,22 @@ def test_loss_is_from_the_movers_side():
     ev = [dict(e1=.5, m1="e2e4"), dict(e1=.6, m1="e7e5"), dict(e1=.9, m1="x")]
     assert losses(["d2d4", "f7f6"], ev) == pytest.approx([.1, .5])
     assert losses(["e2e4", "f7f6"], ev)[0] == 0
+
+
+def test_strict_count_sees_through_unfinished_exchanges():
+    def line(pgn, me):
+        b, diff, capt = chess.Board(), [0], []
+        for u in uci(pgn):
+            m = chess.Move.from_uci(u)
+            capt.append(b.piece_type_at(m.to_square) or int(b.is_en_passant(m)))
+            b.push(m)
+            diff.append(material(b, me) - material(b, not me))
+        return diff, capt, me, len(capt), True
+    def offers(x, strict):
+        return [(s["ply"], s["size"]) for s in sacrifices(*x, strict=strict)]
+    # 20.g4 starts exchanges that win the piece back on the very last move
+    x = line("1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Bxc6 dxc6 7. Nc3 Nd7 8. d4 Bf6 9. Be3 O-O 10. Qd2 Re8 11. Rad1 exd4 12. Bxd4 Qe7 13. e5 Nxe5 14. Bxe5 Bxe5 15. Nxe5 Bf5 16. Nd3 Qf6 17. Qf4 Re7 18. Rfe1 Rae8 19. Rxe7 Rxe7 20. g4 Bxd3 21. Qxf6 gxf6 22. Rxd3 1-0", True)
+    assert 38 in dict(offers(x, False)) and 38 not in dict(offers(x, True))
+    # 32...Kf6 comes in the middle of a queen exchange; 35...Rxf5 really gives up rook for bishop
+    x = line("1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. Nc3 Bb4 5. Bg5 Bb7 6. e3 h6 7. Bh4 g5 8. Bg3 Ne4 9. Qc2 Bxc3+ 10. bxc3 Nxg3 11. hxg3 Qf6 12. g4 Bxf3 13. gxf3 Qxf3 14. Rg1 Nc6 15. Bd3 Qf6 16. Be4 Rd8 17. Qe2 Na5 18. Rb1 d5 19. cxd5 exd5 20. Bd3 Kf8 21. Rg3 Kg7 22. Rf3 Qe6 23. Rf5 Nc6 24. c4 Ne7 25. Re5 Qd6 26. Qf3 c6 27. Kf1 f6 28. c5 bxc5 29. Rb7 fxe5 30. dxe5 Qxe5 31. Qf5 Qxf5 32. Rxe7+ Kf6 33. Bxf5 Kxe7 34. e4 Rhf8 35. Ke2 Rxf5 36. gxf5 Kf6 37. exd5 Rxd5 0-1", False)
+    assert 63 in dict(offers(x, False)) and dict(offers(x, True)).get(69) == 2 and 63 not in dict(offers(x, True))

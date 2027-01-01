@@ -55,7 +55,7 @@ def found(moves: list[str], me: bool, score: float, ev: list[dict]) -> dict[str,
             level = t if level is None and .35 <= ev[t]["e1"] <= .65 else level
     if len(storms) >= 3:
         out["storm"].append((len(storms), storms[-1], f"One of {len(storms)} pawn moves straight at the enemy king."))
-    for s in sacrifices(diff, capt, me, len(moves), score == 1):
+    for s in sacrifices(diff, capt, me, len(moves), score == 1, strict=True):
         t, n = s["ply"], s["size"]
         if t < START or L[t] is None or ev[t]["e1"] < .15 or L[t] >= BLUNDER:
             continue
