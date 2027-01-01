@@ -1,0 +1,122 @@
+{
+ "by player, whole careers": {
+  "tal": {
+   "games": 125,
+   "tal": 38.4,
+   "fischer": 23.200000000000003,
+   "kasparov": 16.8,
+   "carlsen": 21.6
+  },
+  "fischer": {
+   "games": 81,
+   "tal": 18.51851851851852,
+   "fischer": 37.03703703703704,
+   "kasparov": 22.22222222222222,
+   "carlsen": 22.22222222222222
+  },
+  "kasparov": {
+   "games": 131,
+   "tal": 17.557251908396946,
+   "fischer": 19.84732824427481,
+   "kasparov": 32.06106870229007,
+   "carlsen": 30.53435114503817
+  },
+  "carlsen": {
+   "games": 114,
+   "tal": 17.543859649122805,
+   "fischer": 19.298245614035086,
+   "kasparov": 14.912280701754385,
+   "carlsen": 48.24561403508772
+  }
+ },
+ "by year only, whole careers": {
+  "tal": {
+   "games": 125,
+   "tal": 31.2,
+   "fischer": 15.2,
+   "kasparov": 26.400000000000002,
+   "carlsen": 27.200000000000003
+  },
+  "fischer": {
+   "games": 81,
+   "tal": 27.160493827160494,
+   "fischer": 12.345679012345679,
+   "kasparov": 22.22222222222222,
+   "carlsen": 38.2716049382716
+  },
+  "kasparov": {
+   "games": 131,
+   "tal": 21.374045801526716,
+   "fischer": 6.870229007633588,
+   "kasparov": 22.900763358778626,
+   "carlsen": 48.854961832061065
+  },
+  "carlsen": {
+   "games": 114,
+   "tal": 21.929824561403507,
+   "fischer": 9.649122807017543,
+   "kasparov": 14.912280701754385,
+   "carlsen": 53.50877192982456
+  }
+ },
+ "by player, chosen years": {
+  "tal": {
+   "games": 25,
+   "tal": 44.0,
+   "fischer": 28.000000000000004,
+   "kasparov": 12.0,
+   "carlsen": 16.0
+  },
+  "fischer": {
+   "games": 27,
+   "tal": 22.22222222222222,
+   "fischer": 29.629629629629626,
+   "kasparov": 22.22222222222222,
+   "carlsen": 25.925925925925924
+  },
+  "kasparov": {
+   "games": 75,
+   "tal": 13.333333333333334,
+   "fischer": 14.666666666666666,
+   "kasparov": 40.0,
+   "carlsen": 32.0
+  },
+  "carlsen": {
+   "games": 60,
+   "tal": 13.333333333333334,
+   "fischer": 20.0,
+   "kasparov": 13.333333333333334,
+   "carlsen": 53.333333333333336
+  }
+ },
+ "by year only, chosen years": {
+  "tal": {
+   "games": 25,
+   "tal": 36.0,
+   "fischer": 12.0,
+   "kasparov": 28.000000000000004,
+   "carlsen": 24.0
+  },
+  "fischer": {
+   "games": 27,
+   "tal": 14.814814814814813,
+   "fischer": 11.11111111111111,
+   "kasparov": 37.03703703703704,
+   "carlsen": 37.03703703703704
+  },
+  "kasparov": {
+   "games": 75,
+   "tal": 20.0,
+   "fischer": 8.0,
+   "kasparov": 24.0,
+   "carlsen": 48.0
+  },
+  "carlsen": {
+   "games": 60,
+   "tal": 11.666666666666666,
+   "fischer": 10.0,
+   "kasparov": 15.0,
+   "carlsen": 63.33333333333333
+  }
+ }
+}

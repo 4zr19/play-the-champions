@@ -1,0 +1,170 @@
+{
+ "by player, whole careers": {
+  "tal": {
+   "games": 125,
+   "tal": 31.2,
+   "nezhmetdinov": 16.8,
+   "fischer": 18.4,
+   "kasparov": 14.399999999999999,
+   "carlsen": 19.2
+  },
+  "nezhmetdinov": {
+   "games": 43,
+   "tal": 11.627906976744185,
+   "nezhmetdinov": 37.2093023255814,
+   "fischer": 32.55813953488372,
+   "kasparov": 13.953488372093023,
+   "carlsen": 4.651162790697675
+  },
+  "fischer": {
+   "games": 81,
+   "tal": 16.049382716049383,
+   "nezhmetdinov": 13.580246913580247,
+   "fischer": 34.5679012345679,
+   "kasparov": 16.049382716049383,
+   "carlsen": 19.753086419753085
+  },
+  "kasparov": {
+   "games": 136,
+   "tal": 18.38235294117647,
+   "nezhmetdinov": 15.441176470588236,
+   "fischer": 13.970588235294118,
+   "kasparov": 30.14705882352941,
+   "carlsen": 22.058823529411764
+  },
+  "carlsen": {
+   "games": 120,
+   "tal": 14.166666666666666,
+   "nezhmetdinov": 14.166666666666666,
+   "fischer": 18.333333333333332,
+   "kasparov": 14.166666666666666,
+   "carlsen": 39.166666666666664
+  }
+ },
+ "by year only, whole careers": {
+  "tal": {
+   "games": 125,
+   "tal": 5.6000000000000005,
+   "nezhmetdinov": 27.200000000000003,
+   "fischer": 15.2,
+   "kasparov": 24.8,
+   "carlsen": 27.200000000000003
+  },
+  "nezhmetdinov": {
+   "games": 43,
+   "tal": 11.627906976744185,
+   "nezhmetdinov": 34.883720930232556,
+   "fischer": 9.30232558139535,
+   "kasparov": 27.906976744186046,
+   "carlsen": 16.27906976744186
+  },
+  "fischer": {
+   "games": 81,
+   "tal": 4.938271604938271,
+   "nezhmetdinov": 22.22222222222222,
+   "fischer": 12.345679012345679,
+   "kasparov": 22.22222222222222,
+   "carlsen": 38.2716049382716
+  },
+  "kasparov": {
+   "games": 136,
+   "tal": 2.941176470588235,
+   "nezhmetdinov": 14.705882352941178,
+   "fischer": 9.558823529411764,
+   "kasparov": 24.264705882352942,
+   "carlsen": 48.529411764705884
+  },
+  "carlsen": {
+   "games": 120,
+   "tal": 5.833333333333333,
+   "nezhmetdinov": 20.833333333333336,
+   "fischer": 8.333333333333332,
+   "kasparov": 15.0,
+   "carlsen": 50.0
+  }
+ },
+ "by player, chosen years": {
+  "tal": {
+   "games": 25,
+   "tal": 28.000000000000004,
+   "nezhmetdinov": 28.000000000000004,
+   "fischer": 20.0,
+   "kasparov": 12.0,
+   "carlsen": 12.0
+  },
+  "nezhmetdinov": {
+   "games": 43,
+   "tal": 11.627906976744185,
+   "nezhmetdinov": 37.2093023255814,
+   "fischer": 32.55813953488372,
+   "kasparov": 13.953488372093023,
+   "carlsen": 4.651162790697675
+  },
+  "fischer": {
+   "games": 27,
+   "tal": 18.51851851851852,
+   "nezhmetdinov": 7.4074074074074066,
+   "fischer": 29.629629629629626,
+   "kasparov": 18.51851851851852,
+   "carlsen": 25.925925925925924
+  },
+  "kasparov": {
+   "games": 82,
+   "tal": 13.414634146341465,
+   "nezhmetdinov": 15.853658536585366,
+   "fischer": 13.414634146341465,
+   "kasparov": 34.146341463414636,
+   "carlsen": 23.170731707317074
+  },
+  "carlsen": {
+   "games": 68,
+   "tal": 13.23529411764706,
+   "nezhmetdinov": 14.705882352941178,
+   "fischer": 16.176470588235293,
+   "kasparov": 14.705882352941178,
+   "carlsen": 41.17647058823529
+  }
+ },
+ "by year only, chosen years": {
+  "tal": {
+   "games": 25,
+   "tal": 0.0,
+   "nezhmetdinov": 40.0,
+   "fischer": 12.0,
+   "kasparov": 24.0,
+   "carlsen": 24.0
+  },
+  "nezhmetdinov": {
+   "games": 43,
+   "tal": 11.627906976744185,
+   "nezhmetdinov": 34.883720930232556,
+   "fischer": 9.30232558139535,
+   "kasparov": 27.906976744186046,
+   "carlsen": 16.27906976744186
+  },
+  "fischer": {
+   "games": 27,
+   "tal": 0.0,
+   "nezhmetdinov": 14.814814814814813,
+   "fischer": 11.11111111111111,
+   "kasparov": 37.03703703703704,
+   "carlsen": 37.03703703703704
+  },
+  "kasparov": {
+   "games": 82,
+   "tal": 2.4390243902439024,
+   "nezhmetdinov": 12.195121951219512,
+   "fischer": 12.195121951219512,
+   "kasparov": 19.51219512195122,
+   "carlsen": 53.65853658536586
+  },
+  "carlsen": {
+   "games": 68,
+   "tal": 4.411764705882353,
+   "nezhmetdinov": 17.647058823529413,
+   "fischer": 5.88235294117647,
+   "kasparov": 20.588235294117645,
+   "carlsen": 51.470588235294116
+  }
+ }
+}

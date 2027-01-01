@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play the Champions</title>
+<link rel="icon" href="/pieces/wN.svg">
+<link rel="stylesheet" href="/board.css">
+</head>
+<body data-theme="neutral">
+<form id="start" hidden>
+  <header><h1>Choose your opponent</h1><a class="button" id="quiz" href="/quiz">Guess the Player</a></header>
+  <fieldset class="cards" aria-label="Opponent"></fieldset>
+  <div class="options">
+    <fieldset><legend>You play</legend><div class="pick">
+      <label><input type="radio" name="color" value="white" checked>White</label>
+      <label><input type="radio" name="color" value="black">Black</label>
+      <label><input type="radio" name="color" value="random">Random</label>
+    </div></fieldset>
+    <fieldset id="times"><legend>Time for each side</legend><div class="pick">
+      <label><input type="radio" name="clock" value="none" checked>No clock</label>
+      <label><input type="radio" name="clock" value="5+3">5 min</label>
+      <label><input type="radio" name="clock" value="15+10">15 min</label>
+      <label><input type="radio" name="clock" value="30+20">30 min</label>
+    </div></fieldset>
+    <div class="go"><button type="button" id="return">Back to the game</button><button class="main" id="begin">Start game</button></div>
+  </div>
+  <details id="options">
+    <summary>Advanced</summary>
+    <div class="fields">
+      <label class="field" id="era">Years he plays like <select name="era"></select></label>
+      <label class="field">How deeply he calculates <select name="thinking"><option value="own">His tested setting</option><option value="384">A quicker look</option><option value="0">Instinct only</option></select></label>
+      <label class="field">How much his moves vary <select name="variety"><option value="own">His tested setting</option><option value="0">Always his first choice</option><option value="0.5">Some variety</option><option value="1">A lot of variety</option></select></label>
+      <div class="field">
+        <label class="check-row"><input type="checkbox" name="book" checked> Use his real openings</label>
+        <label class="check-row"><input type="checkbox" name="guard" checked> Stop blunders he would not make</label>
+        <label class="check-row"><input type="checkbox" name="base"> Play the untuned model, not a champion</label>
+      </div>
+      <p>The tests were done with the settings as they are. Change them and he may play less like himself. Timed games add 3, 10 or 20 seconds per move, and he thinks less when his time is short.</p>
+    </div>
+  </details>
+</form>
+<main id="play" hidden>
+  <section class="table" aria-label="Chess board">
+    <div id="board"><div id="squares"></div><div id="pieces"></div><div id="promote" hidden></div></div>
+  </section>
+  <aside>
+    <header class="side">
+      <div><h1 id="name"></h1><p id="years"></p></div>
+      <time id="he"></time>
+    </header>
+    <p id="status" role="status"></p>
+    <div id="offer" hidden>
+      <p></p>
+      <button data-act="draw" class="main">Accept draw</button>
+      <span>or play on</span>
+    </div>
+    <div id="guess" hidden><p></p><div></div></div>
+    <div id="eval" hidden><p><span></span><span></span></p><meter min="0" max="1"></meter></div>
+    <ol id="moves" aria-label="Moves"></ol>
+    <div class="side you"><span id="me"></span><time id="mine"></time></div>
+    <div class="actions">
+      <button id="again" class="main">New game</button>
+      <button data-act="takeback">Undo</button>
+      <button data-act="resign" id="resign">Resign</button>
+    </div>
+    <div class="quiet">
+      <button data-act="draw" id="ask">Offer draw</button>
+      <button id="flip">Flip board</button>
+      <a id="save" download>Save game</a>
+    </div>
+    <details id="advanced">
+      <summary>Advanced</summary>
+      <label class="check-row"><input type="checkbox" id="show"> Show the evaluation</label>
+      <div id="thoughts"><h2></h2><ul></ul></div>
+      <p id="used"></p>
+    </details>
+  </aside>
+</main>
+<script src="/board.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Stage 1: teach the general human model how masters play. No move by any of the five target players is used.
+seed: 20261228
+rating: 2800
+batch: 512                 # 1024 does not fit in 8 GB
+epochs: 1
+lr: 4.0e-5
+warmup: 400
+weight_decay: 0.01
+value_loss: 0.2
+unknown_player: 0.35       # share of moves shown without the player's identity
+era_knots: [1950, 1965, 1980, 1995, 2010, 2025]

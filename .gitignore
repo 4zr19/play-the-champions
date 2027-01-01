@@ -1,0 +1,12 @@
+.venv/
+data/
+tools/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+models/
+release/
+.claude/
+games/
+reports/*.log
+reports/*.csv

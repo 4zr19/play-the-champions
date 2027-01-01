@@ -1,0 +1,27 @@
+{
+ "carlsen": {
+  "test_positions": 12547,
+  "seen": 135,
+  "seen_pct": 1.08
+ },
+ "fischer": {
+  "test_positions": 3067,
+  "seen": 60,
+  "seen_pct": 1.96
+ },
+ "kasparov": {
+  "test_positions": 7352,
+  "seen": 199,
+  "seen_pct": 2.71
+ },
+ "nezhmetdinov": {
+  "test_positions": 1401,
+  "seen": 12,
+  "seen_pct": 0.86
+ },
+ "tal": {
+  "test_positions": 7675,
+  "seen": 218,
+  "seen_pct": 2.84
+ }
+}

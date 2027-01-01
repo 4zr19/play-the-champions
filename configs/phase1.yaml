@@ -1,0 +1,31 @@
+seed: 20261227
+split: {train: 0.8, val: 0.1, test: 0.1}
+min_plies: 10            # shorter games carry no style information
+gigabase_pgn: data/raw/gigabase/extracted/LumbrasGigabase_OTB_Complete.pgn
+gigabase_index: data/interim/gigabase_index
+pgnmentor_dir: data/raw/pgnmentor
+# Suggested training weights; raw tags are kept so these can change later.
+weights:
+  era: 1.0
+  outside_era: 0.35
+  time_class: {classical: 1.0, unknown: 0.9, rapid: 0.6, blitz: 0.3, bullet: 0.1, correspondence: 0.3}
+  event_kind: {normal: 1.0, simul: 0.25, blindfold: 0.4, exhibition: 0.4, consultation: 0.0}
+  versus_computer: 0.5
+  online: 0.0            # kept in a separate file, not mixed in
+# Same-era masters used as the baseline and as classifier controls.
+windows:
+  soviet: [1945, 1965]
+  fischer: [1966, 1972]
+  kasparov: [1984, 2000]
+  carlsen: [2013, 2026]
+player_window: {tal: soviet, nezhmetdinov: soviet, fischer: fischer, kasparov: kasparov, carlsen: carlsen}
+controls:
+  soviet: ["petrosian, tigran", "spassky, boris", "keres, paul", "smyslov, vas", "botvinnik, mikhail", "bronstein, david", "geller, ef", "korchnoi, vi", "taimanov, mark", "averbakh, yu", "polugaevsky, lev", "stein, leonid", "gligoric, svetozar", "kholmov, ratmir", "suetin, al", "larsen, bent"]
+  fischer: ["petrosian, tigran", "spassky, boris", "keres, paul", "smyslov, vas", "geller, ef", "korchnoi, vi", "polugaevsky, lev", "stein, leonid", "gligoric, svetozar", "larsen, bent", "portisch, lajos", "hort, vlastimil", "olafsson, fridrik", "reshevsky, samuel", "najdorf, miguel"]
+  kasparov: ["karpov, anatol", "anand, vis", "kramnik, vlad", "ivanchuk, vas", "short, nigel", "timman, jan", "shirov, alexei", "topalov, ves", "gelfand, boris", "adams, michael", "kamsky, gata", "beliavsky, alex", "yusupov, artur", "salov, valery"]
+  carlsen: ["caruana, fab", "nakamura, hik", "aronian, lev", "giri, anish", "so, wesley", "vachier-lagrave, max", "nepomniachtchi, ian", "ding, liren", "karjakin, serg", "mamedyarov, shak", "grischuk, alex", "anand, vis", "kramnik, vlad", "topalov, ves"]
+stockfish:
+  path: tools/stockfish-19/stockfish/stockfish-windows-x86-64-universal.exe
+  nodes: 100000          # fixed nodes, not time: identical effort for every player
+  multipv: 3
+  hash_mb: 32

@@ -1,0 +1,41 @@
+# Defaults of the UCI engine. Every value is also a UCI option. name, years, about, look and eras are only shown on the web page.
+personalities:
+  Tal:                        # everything fitted on his games: see reports/phase3.md, corrections in phase6.md
+    file: models/tal/tal.pt
+    name: Mikhail Tal
+    years: 1957–62
+    about: Attacks, and gives up material even when it is risky.
+    look: Pawns or pieces given up for an attack, many checks, and pieces close to the enemy king. Fewer draws than most.
+    eras: {Prime: 1957 to 1962, Career: His whole career}
+  Fischer:                    # these three: see reports/phase4.md, corrections in phase6.md
+    file: models/fischer/fischer.pt
+    name: Bobby Fischer
+    years: 1966–72
+    about: Clean, accurate moves, always playing to win.
+    look: Few mistakes, and winning positions that are really won, almost nine times out of ten. Hardly ever a quick draw.
+    eras: {Prime: 1966 to 1972, Career: His whole career}
+  Kasparov:
+    file: models/kasparov/kasparov.pt
+    name: Garry Kasparov
+    years: 1984–2000
+    about: Active pieces and constant pressure.
+    look: Pieces that reach more squares than the opponent's, and pawns pushed towards the enemy king. Few very long games.
+    eras: {Prime: 1984 to 2000, Career: His whole career}
+  Carlsen:
+    file: models/carlsen/carlsen.pt
+    name: Magnus Carlsen
+    years: 2013–today
+    about: Few mistakes, and long games won late.
+    look: The fewest mistakes of the five. Most games go on until few pieces are left, often past move 45.
+    eras: {Prime: 2013 to today, Career: His whole career}
+  Nezhmetdinov:               # from only 468 games: see reports/phase5.md
+    file: models/nezhmetdinov/nezhmetdinov.pt
+    name: Rashid Nezhmetdinov
+    years: 1928–74
+    about: Sends pawns and pieces straight at the king.
+    look: Pawns pushed at the enemy king, and something given up in seven games out of ten. Wild positions, so mistakes too.
+    eras: {Prime: His whole career}
+  Base:                       # Maia-3 23M, not tuned to any player
+    weights: models/maia3-23m/maia3-23m.pt
+    name: Untuned model
+default: Base                 # stays Base until the user has approved a personality

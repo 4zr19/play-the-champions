@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guess the Player</title>
+<link rel="icon" href="/pieces/wN.svg">
+<link rel="stylesheet" href="/board.css">
+<link rel="stylesheet" href="/blind.css">
+</head>
+<body data-theme="neutral">
+<main id="play" class="quiz" hidden>
+  <section class="table" aria-label="Chess board">
+    <div id="board"><div id="squares"></div><div id="pieces"></div></div>
+    <div class="steps">
+      <button id="first" aria-label="Start of the game">Start</button>
+      <button id="back" aria-label="One move back">Back</button>
+      <button id="run" class="main">Play the moves</button>
+      <button id="next" aria-label="One move forward">Next</button>
+      <button id="last" aria-label="End of the game">End</button>
+    </div>
+  </section>
+  <aside>
+    <header>
+      <h1 id="question"></h1>
+      <p id="status" role="status"></p>
+    </header>
+    <div id="tabs" role="group" aria-label="Which game to watch"><button data-game="0">Watch game A</button><button data-game="1">Watch game B</button></div>
+    <p id="side"></p>
+    <ol id="moves" aria-label="Moves"></ol>
+    <details id="cards"><summary>Style cards</summary><div></div></details>
+    <div id="tip"><button id="hint">Give me a hint</button><p hidden></p></div>
+    <fieldset id="choices"><legend>Your answer</legend><div></div></fieldset>
+    <label id="known"><input type="checkbox"> I already knew this game, so don't count it</label>
+    <button id="lock" class="main" disabled>Lock in my answer</button>
+    <p id="leave"><a href="/">Leave the quiz</a> Your answers are saved.</p>
+    <div id="review" hidden><p></p><button class="main">Back to the answers</button></div>
+  </aside>
+</main>
+<article id="done" hidden>
+  <h1>The answers</h1>
+  <div id="sums"></div>
+  <nav><a class="button main" href="/hidden">Play a hidden opponent</a><button id="more">Twenty new questions</button><a class="button" href="/">Choose an opponent</a></nav>
+  <p id="note" role="status"></p>
+  <ol id="list"></ol>
+  <h2>Style cards</h2>
+  <div id="all"></div>
+  <p id="credit">Real games from Lumbra's Gigabase by Michael Jansen (CC BY-NC 4.0) and PGN Mentor.</p>
+</article>
+<dialog id="intro" aria-labelledby="intro-title">
+  <form method="dialog">
+    <h2 id="intro-title">Guess the Player</h2>
+    <p><b>Round 1, ten questions.</b> You see two games. The champion really played one of them; the engine played the other. Pick the real one.</p>
+    <p><b>Round 2, ten questions.</b> You see one game and say which of the five champions it is. Some are real, some are the engine's.</p>
+    <p>It's just for fun. Guess as much as you like, and take a hint when you want one. You see the answers after question 20. Every answer is saved, so you can stop and go on another day.</p>
+    <button class="main">Start</button>
+  </form>
+</dialog>
+<script src="/blind.js"></script>
+</body>
+</html>

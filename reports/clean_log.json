@@ -1,0 +1,27 @@
+{
+ "raw_records": 98064,
+ "raw_records_accepted_name": {
+  "tal": 6692,
+  "nezhmetdinov": 621,
+  "fischer": 2308,
+  "kasparov": 5429,
+  "carlsen": 13558
+ },
+ "raw_records_target": 29239,
+ "nonstandard_start": 0,
+ "parse_errors": 0,
+ "merged_by_shared_positions": 83,
+ "colour_conflicts": 6,
+ "disputed_player_games": 33,
+ "excluded_unconfirmed_name": {
+  "kasparov": 16,
+  "fischer": 198,
+  "tal": 11,
+  "nezhmetdinov": 4
+ },
+ "excluded_out_of_career": 310,
+ "excluded_short": 11,
+ "fast_inferred_from_games_per_day": 1433,
+ "games_target": 15452,
+ "games_control_only": 58870
+}

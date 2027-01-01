@@ -1,0 +1,39 @@
+[project]
+name = "styleengine"
+version = "0.1.0"
+description = "UCI chess engine that plays like specific players"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "chess>=2.1,<3",
+  "numpy",
+  "pandas",
+  "pyarrow",
+  "pyyaml",
+  "scipy",
+  "scikit-learn",
+  "torch==2.16.0",
+]
+
+[project.scripts]
+styleengine = "styleengine.uci:main"
+
+[dependency-groups]
+dev = ["pytest", "pytest-xdist"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch" }

@@ -1,0 +1,71 @@
+# Name rules are matched against the lower-cased, accent-stripped name.
+# accept:    certainly this player.
+# ambiguous: could be a namesake. Such a game only counts if its moves match a
+#            game already accepted for the player (then it is a duplicate anyway);
+#            otherwise it is left out and reported.
+tal:
+  display: Mikhail Tal
+  born: 1936-11-09
+  died: 1992-06-28
+  first_year: 1948
+  last_year: 1992
+  era: [1957, 1962]
+  accept:
+    - 'tal,? (mikhail|mihail|mikhael|michail|michael|misha)( n[a-z ]*)?'
+    - '(mikhail|mihail|michail)( n[a-z]*)? tal'
+    - 'tal,? m\.? ?n\.?'
+    - 'mihail, tal mikhailn'
+  ambiguous: ['tal', 'tal,? ?m\.?']
+  pgnmentor: ['tal, mihail']
+nezhmetdinov:
+  display: Rashid Nezhmetdinov
+  born: 1912-12-15
+  died: 1974-06-03
+  first_year: 1928
+  last_year: 1974
+  era: [1928, 1974]
+  typical_year: 1958         # the middle one of his games; most are from 1950 to 1965
+  accept:
+    - 'n[ei][zsj]?h?m[ei]td[iy]no[vw],? ?(r|r\.|rashid|rashit|raschid)( ?g[a-z]*\.?)?'
+    - '(rashid|rashit|r\.?)( g[a-z]*)? ?nezhmetdin(ov)?'
+    - 'negmetdinov,? (r|r\.|rashid|rashit)'
+  ambiguous: ['n[ei][zsj]?h?m[ei]td[iy]no[vw]', 'nejmet', 'neshmedinow', 'neschmetdinov', 'r\.nezhemetdinov', 'nezhemetdinov']
+fischer:
+  display: Robert James Fischer
+  born: 1943-03-09
+  died: 2008-01-17
+  first_year: 1953
+  last_year: 1992
+  era: [1966, 1972]
+  accept:
+    - 'fischer,? robert ?j(ames|\.)?( ?\(?bobby\)?)?'
+    - 'fischer,? bobby'
+    - '(robert james|robert j\.?|bobby) fischer'
+    - 'fischer,? r\.? ?j\.?'
+  ambiguous: ['fischer', 'fischer,? r\.?', 'fischer,? robert', 'robert fischer']
+  pgnmentor: ['fischer, robert james']
+kasparov:
+  display: Garry Kasparov
+  born: 1963-04-13
+  died: null
+  first_year: 1973
+  last_year: 2025
+  era: [1984, 2000]
+  accept:
+    - 'kasparov,? (garry|gary|garri|garik|harry)( ?k[a-z]*\.?)?'
+    - '(garry|gary|garri|garik) (k[a-z]*\.? )?kasparov'
+    - '(weinstein|vainshtein|vajnshtejn|vainstein),? (garry|gary|garri|garik)'
+  ambiguous: ['kasparo[vw]', 'kasparo[vw],? ?g\.?', 'g\.? kasparov']
+  pgnmentor: ['kasparov, gary', 'kasparov,g', 'kasparov, g\.']
+carlsen:
+  display: Magnus Carlsen
+  born: 1990-11-30
+  died: null
+  first_year: 1998
+  last_year: 2026
+  era: [2013, 2026]
+  accept:
+    - 'carlsen,? ?(sven )?magnus( o?en)?( ?oen)?'
+    - '(sven )?magnus( oen)? carlsen'
+  ambiguous: ['carlsen', 'carlsen,? ?m\.?', 'magzybogues']
+  pgnmentor: ['carlsen,m', 'carlsen,magnus']
